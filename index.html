@@ -41,32 +41,32 @@
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
     }
-    .app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+    .app { display: flex; flex-direction: column; height: 100dvh; width: 100%; overflow: hidden; }
 
-    /* 상단 헤더 */
+    /* ===== 상단 헤더 ===== */
     .topbar {
-      height: 52px; background: var(--panel); border-bottom: 1px solid var(--border);
+      height: 50px; background: var(--panel); border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 12px; gap: 8px; flex-shrink: 0; z-index: 30;
+      padding: 0 10px; gap: 6px; flex-shrink: 0; z-index: 40;
     }
+    .top-left { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .brand {
-      display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 15px;
       letter-spacing: -0.4px; white-space: nowrap;
     }
     .brand-logo {
-      width: 28px; height: 28px; border-radius: 8px;
+      width: 26px; height: 26px; border-radius: 7px;
       background: linear-gradient(135deg, #2563eb, #06b6d4);
-      display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 900;
+      display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 900; flex-shrink: 0;
     }
     .brand span { color: var(--accent); }
-    .top-mid, .top-right { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-    .top-mid::-webkit-scrollbar, .top-right::-webkit-scrollbar { display: none; }
+    .top-mid, .top-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .btn {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
       border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      white-space: nowrap; font-family: inherit;
+      white-space: nowrap; font-family: inherit; flex-shrink: 0;
     }
     .btn:hover { border-color: var(--accent); }
     .btn:active { opacity: 0.75; }
@@ -83,83 +83,93 @@
     }
     select:focus, input:focus, textarea:focus { border-color: var(--accent); }
 
-    /* 메인 영역 */
+    /* ===== 메인 워크스페이스 (PC 기본 >= 1101px) ===== */
     .workspace { display: flex; flex: 1; min-height: 0; overflow: hidden; position: relative; }
 
-    /* 좌측 아이콘 레일 + 패널 */
     .rail {
       width: 64px; background: var(--panel); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; align-items: center; padding: 8px 4px; gap: 4px;
-      flex-shrink: 0; overflow-y: auto; scrollbar-width: none; z-index: 20;
+      flex-shrink: 0; overflow-y: auto; scrollbar-width: none; z-index: 30;
     }
     .rail::-webkit-scrollbar { display: none; }
     .rail-btn {
-      width: 54px; padding: 8px 2px; border-radius: 9px; border: none;
+      width: 54px; padding: 7px 2px; border-radius: 9px; border: none;
       background: transparent; color: var(--sub); cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 10px; font-weight: 700; font-family: inherit;
+      font-size: 10px; font-weight: 700; font-family: inherit; flex-shrink: 0;
     }
-    .rail-btn .ico { font-size: 18px; line-height: 1; }
+    .rail-btn .ico { font-size: 17px; line-height: 1; }
     .rail-btn.active { background: var(--accent-soft); color: var(--accent); }
 
     .drawer {
-      width: 280px; background: var(--panel); border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden; z-index: 19;
+      width: 272px; background: var(--panel); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden; z-index: 25;
+      transition: transform 0.2s ease, width 0.2s ease;
     }
+    .drawer.collapsed { width: 0; border-right: none; }
     .drawer-head {
-      padding: 11px 14px; border-bottom: 1px solid var(--border);
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 13px; font-weight: 800;
+      font-size: 13px; font-weight: 800; flex-shrink: 0;
     }
-    .drawer-close { display: none; }
     .drawer-body { flex: 1; overflow-y: auto; padding: 12px; -webkit-overflow-scrolling: touch; }
     .panel-sec { display: none; }
     .panel-sec.active { display: block; }
 
+    /* 드로어 오버레이 배경 (폴드/모바일용) */
+    .drawer-backdrop {
+      display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.45); z-index: 22;
+    }
+    .drawer-backdrop.show { display: block; }
+
     /* 중앙 캔버스 컬럼 */
     .center-col {
-      flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--stage);
-      position: relative;
+      flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0;
+      background: var(--stage); position: relative;
     }
 
     /* 선택 객체 속성 바 */
     .propbar {
-      min-height: 44px; background: var(--panel); border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; gap: 6px; padding: 6px 12px;
+      height: 42px; background: var(--panel); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 6px; padding: 0 10px;
       overflow-x: auto; scrollbar-width: none; flex-shrink: 0;
     }
     .propbar::-webkit-scrollbar { display: none; }
-    .prop-empty { font-size: 12px; color: var(--sub); }
-    .prop-group { display: flex; align-items: center; gap: 5px; padding-right: 8px; border-right: 1px solid var(--border); }
+    .prop-empty { font-size: 11px; color: var(--sub); white-space: nowrap; }
+    .prop-group { display: flex; align-items: center; gap: 5px; padding-right: 8px; border-right: 1px solid var(--border); flex-shrink: 0; }
     .prop-group:last-child { border-right: none; }
     .prop-label { font-size: 11px; color: var(--sub); font-weight: 600; white-space: nowrap; }
     input[type="color"] {
-      width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 6px;
-      padding: 0; background: none; cursor: pointer;
+      width: 24px; height: 24px; border: 1px solid var(--border); border-radius: 6px;
+      padding: 0; background: none; cursor: pointer; flex-shrink: 0;
     }
 
     /* 캔버스 스테이지 */
     .stage-wrap {
-      flex: 1; display: flex; align-items: center; justify-content: center;
-      overflow: auto; padding: 20px; position: relative;
+      flex: 1; min-height: 0; min-width: 0;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 16px; position: relative;
     }
     .canvas-shadow {
-      box-shadow: 0 12px 36px rgba(0,0,0,0.45);
-      background: #fff; line-height: 0;
+      box-shadow: 0 10px 34px rgba(0,0,0,0.5);
+      background: #fff; line-height: 0; flex-shrink: 0;
+      border-radius: 2px; overflow: hidden;
     }
 
-    /* 하단 페이지 바 */
+    /* 하단 페이지 & 줌 바 */
     .pagebar {
-      height: 44px; background: var(--panel); border-top: 1px solid var(--border);
+      height: 42px; background: var(--panel); border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 12px; gap: 8px; flex-shrink: 0;
+      padding: 0 10px; gap: 8px; flex-shrink: 0;
     }
-    .page-list { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .page-list { display: flex; align-items: center; gap: 5px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+    .page-list::-webkit-scrollbar { display: none; }
     .page-pill {
       background: var(--card); border: 1px solid var(--border); color: var(--text);
-      border-radius: 7px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      border-radius: 7px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .page-pill.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .page-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
     /* 공통 그리드 & 카드 */
     .sec-title {
@@ -172,13 +182,13 @@
 
     .tpl-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 8px; cursor: pointer; text-align: center; transition: 0.15s;
-      display: flex; flex-direction: column; gap: 6px;
+      padding: 9px 7px; cursor: pointer; text-align: center; transition: 0.15s;
+      display: flex; flex-direction: column; gap: 5px;
     }
-    .tpl-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .tpl-card:hover { border-color: var(--accent); }
     .tpl-thumb {
-      height: 76px; border-radius: 7px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; font-weight: 900; font-size: 13px;
+      height: 70px; border-radius: 7px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-weight: 900; font-size: 12px;
       padding: 6px; line-height: 1.25; overflow: hidden;
     }
     .tpl-name { font-size: 11px; font-weight: 700; color: var(--text); }
@@ -186,20 +196,17 @@
 
     .shape-btn {
       background: var(--card); border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px 4px; color: var(--text); cursor: pointer; text-align: center;
+      padding: 9px 4px; color: var(--text); cursor: pointer; text-align: center;
       font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
     .shape-btn:hover { border-color: var(--accent); }
-    .shape-btn .ico { font-size: 20px; }
+    .shape-btn .ico { font-size: 19px; }
 
-    .swatch {
-      height: 34px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.15); cursor: pointer;
-    }
+    .swatch { height: 32px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.15); cursor: pointer; }
     .field { margin-bottom: 9px; }
     .field label { display: block; font-size: 11px; font-weight: 700; color: var(--sub); margin-bottom: 4px; }
     .field input[type="text"], .field input[type="number"], .field textarea, .field select { width: 100%; }
 
-    /* 레이어 리스트 */
     .layer-item {
       background: var(--card); border: 1px solid var(--border); border-radius: 8px;
       padding: 7px 9px; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between;
@@ -216,59 +223,99 @@
     /* 모달 */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0,0,0,0.72);
-      display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px;
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 12px;
     }
     .modal-bg.show { display: flex; }
     .modal {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      width: 100%; max-width: 480px; max-height: 90dvh; display: flex; flex-direction: column; overflow: hidden;
+      width: 100%; max-width: 460px; max-height: 90dvh; display: flex; flex-direction: column; overflow: hidden;
     }
     .modal-head {
-      padding: 13px 16px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800;
+      padding: 12px 15px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 800;
     }
-    .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
-    .modal-foot {
-      padding: 11px 16px; border-top: 1px solid var(--border);
-      display: flex; justify-content: flex-end; gap: 8px;
-    }
+    .modal-body { padding: 14px 15px; overflow-y: auto; flex: 1; }
+    .modal-foot { padding: 10px 15px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
 
-    .tool-tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
+    .tool-tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
     .tool-pane { display: none; }
     .tool-pane.active { display: block; }
     .preview-box {
       background: var(--stage); border: 1px solid var(--border); border-radius: 10px;
       padding: 12px; display: flex; align-items: center; justify-content: center;
-      min-height: 180px; margin: 10px 0; overflow: hidden;
+      min-height: 170px; margin: 10px 0; overflow: hidden;
     }
-    .preview-box canvas, .preview-box img { max-width: 100%; max-height: 240px; border-radius: 6px; }
+    .preview-box canvas, .preview-box img { max-width: 100%; max-height: 220px; border-radius: 6px; }
 
     .toast {
-      position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%);
-      background: rgba(15,17,24,0.92); color: #fff; padding: 7px 15px; border-radius: 999px;
+      position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%);
+      background: rgba(15,17,24,0.92); color: #fff; padding: 7px 14px; border-radius: 999px;
       font-size: 12px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none;
-      transition: opacity 0.2s; border: 1px solid rgba(255,255,255,0.16);
+      transition: opacity 0.2s; border: 1px solid rgba(255,255,255,0.16); white-space: nowrap;
     }
     .toast.show { opacity: 1; }
 
-    /* 모바일 반응형 (하단 레일 + 슬라이드 드로어) */
-    @media (max-width: 820px) {
+    /* =====================================================================
+       반응형 1: 폴드 펼친 화면 & 태블릿 (768px ~ 1100px)
+       좌측 레일 유지 + 드로어를 오버레이 슬라이드(기본 닫힘)로 전환해 캔버스 극대화
+       ===================================================================== */
+    @media (max-width: 1100px) and (min-width: 768px) {
+      .rail { width: 58px; }
+      .rail-btn { width: 50px; }
+      .drawer {
+        position: absolute; top: 0; bottom: 0; left: 58px; width: 280px;
+        box-shadow: 8px 0 30px rgba(0,0,0,0.45);
+        transform: translateX(-115%);
+      }
+      .drawer.open { transform: translateX(0); }
+      .drawer.collapsed { width: 280px; border-right: 1px solid var(--border); }
+      #sizeSelect { max-width: 145px; }
+    }
+
+    /* =====================================================================
+       반응형 2: 일반 스마트폰 (<= 767px)
+       하단 아이콘 레일 + 바텀시트 드로어 (기본 닫힘 -> 캔버스 전체 화면)
+       ===================================================================== */
+    @media (max-width: 767px) {
       .workspace { flex-direction: column-reverse; }
       .rail {
-        width: 100%; height: 56px; flex-direction: row; justify-content: flex-start;
-        border-right: none; border-top: 1px solid var(--border); padding: 4px 6px;
-        padding-bottom: env(safe-area-inset-bottom);
+        width: 100%; height: calc(56px + env(safe-area-inset-bottom));
+        flex-direction: row; justify-content: flex-start;
+        border-right: none; border-top: 1px solid var(--border);
+        padding: 4px 6px env(safe-area-inset-bottom);
+        overflow-x: auto; overflow-y: hidden;
       }
       .rail-btn { width: auto; min-width: 56px; padding: 5px 6px; }
       .drawer {
-        position: absolute; left: 0; right: 0; bottom: 56px; width: 100%; height: 46dvh;
+        position: absolute; left: 0; right: 0; bottom: calc(56px + env(safe-area-inset-bottom));
+        width: 100% !important; height: 50dvh; max-height: 380px;
         border-right: none; border-top: 1px solid var(--border);
-        border-radius: 16px 16px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,0.45);
-        transform: translateY(110%); transition: transform 0.2s ease;
+        border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+        transform: translateY(115%);
       }
       .drawer.open { transform: translateY(0); }
-      .drawer-close { display: inline-flex; }
-      .top-mid { display: none; }
+      #sizeSelect { display: none; }
+      .stage-wrap { padding: 10px; }
+      .pagebar { padding: 0 8px; }
+      .zoom-group { display: none !important; }
+    }
+
+    /* =====================================================================
+       반응형 3: 초소형 기기 (<= 380px: 폴드 커버화면, 아이폰 미니 등)
+       ===================================================================== */
+    @media (max-width: 380px) {
+      .topbar { height: 46px; padding: 0 7px; gap: 4px; }
+      .brand { font-size: 13px; gap: 5px; }
+      .brand-logo { width: 22px; height: 22px; font-size: 11px; }
+      .btn.sm { padding: 4px 6px; font-size: 10.5px; }
+      .hide-xs { display: none !important; }
+      .rail { height: calc(50px + env(safe-area-inset-bottom)); }
+      .rail-btn { min-width: 48px; font-size: 9.5px; gap: 2px; }
+      .rail-btn .ico { font-size: 15px; }
+      .drawer { bottom: calc(50px + env(safe-area-inset-bottom)); height: 52dvh; }
+      .propbar { height: 38px; padding: 0 7px; }
+      .pagebar { height: 38px; }
+      .stage-wrap { padding: 6px; }
     }
   </style>
 </head>
@@ -276,9 +323,11 @@
 <div class="app">
   <!-- 상단 바 -->
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-logo">S</div>
-      <div>Sinjo<span>Canvas</span></div>
+    <div class="top-left">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <div>Sinjo<span>Canvas</span></div>
+      </div>
     </div>
 
     <div class="top-mid">
@@ -297,9 +346,9 @@
     </div>
 
     <div class="top-right">
-      <button class="btn sm" id="btnTools">🛠️ SNS 도구</button>
+      <button class="btn sm" id="btnTools">🛠️ <span class="hide-xs">SNS 도구</span></button>
       <button class="btn sm" id="btnTheme" title="테마 전환">🌓</button>
-      <button class="btn sm primary" id="btnExportOpen">내보내기</button>
+      <button class="btn sm primary" id="btnExportOpen">저장</button>
     </div>
     <input type="file" id="fileUploadImg" accept="image/*" hidden />
     <input type="file" id="fileBrandLogo" accept="image/*" hidden />
@@ -307,8 +356,8 @@
   </header>
 
   <!-- 메인 워크스페이스 -->
-  <div class="workspace">
-    <!-- 좌측(모바일 하단) 아이콘 레일 -->
+  <div class="workspace" id="workspace">
+    <!-- 아이콘 레일 -->
     <nav class="rail" id="rail">
       <button class="rail-btn active" data-panel="templates"><span class="ico">🎨</span>템플릿</button>
       <button class="rail-btn" data-panel="elements"><span class="ico">🔷</span>요소</button>
@@ -317,26 +366,31 @@
       <button class="rail-btn" data-panel="bg"><span class="ico">🌈</span>배경</button>
       <button class="rail-btn" data-panel="brand"><span class="ico">🏪</span>내 브랜드</button>
       <button class="rail-btn" data-panel="layers"><span class="ico">📚</span>레이어</button>
-      <button class="rail-btn" data-panel="designs"><span class="ico">💾</span>내 디자인</button>
+      <button class="rail-btn" data-panel="designs"><span class="ico">💾</span>저장함</button>
     </nav>
 
-    <!-- 좌측(모바일 바텀시트) 패널 -->
+    <!-- 드로어 백드롭 (폴드/모바일 오버레이 닫기용) -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <!-- 사이드/바텀 드로어 -->
     <aside class="drawer" id="drawer">
       <div class="drawer-head">
         <span id="drawerTitle">오리지널 템플릿</span>
-        <button class="btn sm drawer-close" id="btnCloseDrawer">닫기</button>
+        <button class="btn sm" id="btnCloseDrawer">닫기</button>
       </div>
       <div class="drawer-body">
         <!-- 1. 템플릿 -->
         <div class="panel-sec active" id="panel-templates">
-          <div class="sec-title"><span>클릭 시 내 브랜드 정보 자동 적용</span></div>
+          <div class="sec-title"><span>클릭 시 내 브랜드 자동 적용</span></div>
           <div class="grid-2" id="templateGrid"></div>
-          <div class="sec-title"><span>캔버스 크기 변경 (모바일용)</span></div>
+          <div class="sec-title"><span>캔버스 규격 변경</span></div>
           <div class="grid-2">
             <button class="btn sm" onclick="window.__setDocSize(1080,1080)">인스타 1:1</button>
             <button class="btn sm" onclick="window.__setDocSize(1080,1350)">카드뉴스 4:5</button>
             <button class="btn sm" onclick="window.__setDocSize(1080,1920)">릴스 9:16</button>
             <button class="btn sm" onclick="window.__setDocSize(1280,720)">유튜브 16:9</button>
+            <button class="btn sm" onclick="window.__setDocSize(860,1600)">상세페이지</button>
+            <button class="btn sm" onclick="window.__openCustomSize()">직접 입력...</button>
           </div>
         </div>
 
@@ -366,11 +420,11 @@
         <div class="panel-sec" id="panel-text">
           <div class="sec-title"><span>텍스트 추가 (더블클릭해 수정)</span></div>
           <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-            <button class="btn" id="btnAddH1" style="font-size:18px;padding:12px;">큰 제목 추가</button>
-            <button class="btn" id="btnAddH2" style="font-size:14px;padding:10px;">부제목 추가</button>
+            <button class="btn" id="btnAddH1" style="font-size:17px;padding:11px;">큰 제목 추가</button>
+            <button class="btn" id="btnAddH2" style="font-size:14px;padding:9px;">부제목 추가</button>
             <button class="btn" id="btnAddBody" style="font-size:12px;padding:8px;">본문 텍스트 추가</button>
           </div>
-          <div class="sec-title"><span>스타일 조합 프리셋 (무료 상업용 폰트)</span></div>
+          <div class="sec-title"><span>무료 상업용 폰트 스타일</span></div>
           <div style="display:flex;flex-direction:column;gap:8px;">
             <button class="btn" id="btnTxtImpact" style="font-family:'Black Han Sans',sans-serif;font-size:16px;color:#facc15;">초특가 대방출!</button>
             <button class="btn" id="btnTxtCute" style="font-family:'Jua',sans-serif;font-size:15px;color:#f472b6;">오늘의 추천 메뉴 ✨</button>
@@ -383,7 +437,7 @@
         <div class="panel-sec" id="panel-upload">
           <button class="btn primary" id="btnUploadImg" style="width:100%;padding:11px;margin-bottom:10px;">📤 기기에서 사진 불러오기</button>
           <div style="font-size:11px;color:var(--sub);line-height:1.5;margin-bottom:12px;">
-            업로드한 사진은 외부 서버로 전송되지 않고 기기 브라우저 안에서만 처리됩니다.
+            사진은 외부 서버로 전송되지 않고 기기 브라우저 안에서만 처리됩니다.
           </div>
           <div class="sec-title"><span>최근 올린 사진</span></div>
           <div class="grid-2" id="uploadGallery"></div>
@@ -393,7 +447,7 @@
         <div class="panel-sec" id="panel-bg">
           <div class="sec-title"><span>직접 색상 선택</span></div>
           <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
-            <input type="color" id="bgColorPicker" value="#ffffff" style="width:44px;height:34px;" />
+            <input type="color" id="bgColorPicker" value="#ffffff" style="width:42px;height:32px;" />
             <button class="btn sm" id="btnBgWhite" style="flex:1;">화이트</button>
             <button class="btn sm" id="btnBgDark" style="flex:1;">다크</button>
           </div>
@@ -414,8 +468,8 @@
           <div class="field">
             <label>브랜드 메인 / 포인트 컬러</label>
             <div style="display:flex;gap:10px;align-items:center;">
-              <input type="color" id="brColor1" value="#2563eb" style="width:44px;height:32px;" />
-              <input type="color" id="brColor2" value="#facc15" style="width:44px;height:32px;" />
+              <input type="color" id="brColor1" value="#2563eb" style="width:42px;height:30px;" />
+              <input type="color" id="brColor2" value="#facc15" style="width:42px;height:30px;" />
               <button class="btn sm primary" id="btnSaveBrand" style="flex:1;">브랜드 저장</button>
             </div>
           </div>
@@ -456,22 +510,22 @@
     <main class="center-col">
       <!-- 선택 객체 속성 바 -->
       <div class="propbar" id="propbar">
-        <span class="prop-empty" id="propEmpty">캔버스에서 요소를 클릭해 색·폰트·크기를 편집하세요 (텍스트는 더블클릭)</span>
+        <span class="prop-empty" id="propEmpty">요소를 탭해 편집하세요 (텍스트는 더블탭)</span>
         <div id="propActive" style="display:none;align-items:center;gap:6px;">
           <div class="prop-group">
             <span class="prop-label">색상</span>
             <input type="color" id="propFill" />
           </div>
           <div class="prop-group" id="propTextGroup">
-            <select id="propFont" style="width:118px;">
+            <select id="propFont" style="width:110px;">
               <option value="Noto Sans KR">Noto Sans KR</option>
               <option value="Black Han Sans">Black Han Sans</option>
-              <option value="Jua">주아체 (Jua)</option>
+              <option value="Jua">주아체</option>
               <option value="Do Hyeon">도현체</option>
               <option value="Gowun Batang">고운바탕</option>
               <option value="Nanum Pen Script">나눔펜</option>
             </select>
-            <input type="number" id="propSize" min="10" max="300" value="48" style="width:54px;" />
+            <input type="number" id="propSize" min="10" max="300" value="48" style="width:52px;" />
             <button class="btn sm" id="propBold">B</button>
             <button class="btn sm" id="propAlign">정렬</button>
             <input type="color" id="propStroke" title="외곽선 색" />
@@ -479,7 +533,7 @@
           </div>
           <div class="prop-group">
             <span class="prop-label">투명</span>
-            <input type="range" id="propOpacity" min="10" max="100" value="100" style="width:65px;" />
+            <input type="range" id="propOpacity" min="10" max="100" value="100" style="width:60px;" />
           </div>
           <div class="prop-group">
             <button class="btn sm" id="propUp" title="앞으로">▲</button>
@@ -500,13 +554,15 @@
       <!-- 하단 페이지 & 줌 바 -->
       <div class="pagebar">
         <div class="page-list" id="pageList"></div>
-        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-          <button class="btn sm" id="btnAddPage">+ 페이지</button>
+        <div class="page-right">
+          <button class="btn sm" id="btnAddPage">+ <span class="hide-xs">페이지</span></button>
           <button class="btn sm" id="btnDupPage">복제</button>
           <button class="btn sm danger" id="btnDelPage">삭제</button>
-          <button class="btn sm" id="btnZoomOut">−</button>
-          <span id="zoomTxt" style="font-size:11px;font-weight:700;min-width:36px;text-align:center;">100%</span>
-          <button class="btn sm" id="btnZoomIn">+</button>
+          <div class="zoom-group" style="display:flex;align-items:center;gap:4px;margin-left:4px;">
+            <button class="btn sm" id="btnZoomOut">−</button>
+            <span id="zoomTxt" style="font-size:11px;font-weight:700;min-width:34px;text-align:center;cursor:pointer;" title="100% 맞춤">100%</span>
+            <button class="btn sm" id="btnZoomIn">+</button>
+          </div>
         </div>
       </div>
     </main>
@@ -515,7 +571,7 @@
 
 <!-- 내보내기 모달 -->
 <div class="modal-bg" id="exportModal">
-  <div class="modal" style="max-width:370px;">
+  <div class="modal" style="max-width:360px;">
     <div class="modal-head">
       <span>디자인 내보내기 (워터마크 없음)</span>
       <button class="btn sm" onclick="document.getElementById('exportModal').classList.remove('show')">✕</button>
@@ -549,7 +605,7 @@
 
 <!-- 직접 크기 입력 모달 -->
 <div class="modal-bg" id="sizeModal">
-  <div class="modal" style="max-width:320px;">
+  <div class="modal" style="max-width:310px;">
     <div class="modal-head">
       <span>캔버스 크기 직접 입력</span>
       <button class="btn sm" onclick="document.getElementById('sizeModal').classList.remove('show')">✕</button>
@@ -620,7 +676,7 @@
         </div>
         <div class="preview-box" style="flex-direction:column;gap:8px;">
           <div style="font-size:16px;line-height:1;">▼</div>
-          <canvas id="rouletteCanvas" width="230" height="230"></canvas>
+          <canvas id="rouletteCanvas" width="220" height="220"></canvas>
           <div id="rouletteWinner" style="font-size:14px;font-weight:900;color:var(--accent);">버튼을 눌러 추첨하세요</div>
         </div>
         <button class="btn primary" id="btnSpinRoulette" style="width:100%;">🎯 룰렛 돌리기</button>
@@ -649,7 +705,7 @@
 <script>
 (() => {
   // ===== 기본 상태 =====
-  let docW = 1080, docH = 1080, zoomFactor = 1;
+  let docW = 1080, docH = 1080, zoomFactor = 1, currentScale = 1;
   let pages = [], curPage = 0;
   let undoStack = [], redoStack = [], isRestoring = false;
   const CUSTOM_PROPS = ['name', 'id', 'lockMovementX', 'lockMovementY', 'lockScalingX', 'lockScalingY', 'lockRotation', 'selectable', 'evented'];
@@ -659,7 +715,6 @@
     preserveObjectStacking: true, selection: true
   });
 
-  // 선택 컨트롤 스타일 커스텀
   fabric.Object.prototype.transparentCorners = false;
   fabric.Object.prototype.cornerColor = '#ffffff';
   fabric.Object.prototype.cornerStrokeColor = '#3b82f6';
@@ -674,26 +729,46 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
   }
 
-  // ===== 캔버스 화면 맞춤 스케일링 =====
+  // ===== ★ 핵심: 모든 기기(초소형/폰/폴드/PC) 100% 정확 스케일링 =====
+  const stageWrap = document.getElementById('stageWrap');
   function fitCanvas() {
-    const wrap = document.getElementById('stageWrap');
-    const pad = window.innerWidth <= 820 ? 28 : 56;
-    const availW = Math.max(200, wrap.clientWidth - pad);
-    const availH = Math.max(200, wrap.clientHeight - pad);
-    const baseScale = Math.min(availW / docW, availH / docH, 1);
-    const finalScale = Math.max(0.1, baseScale * zoomFactor);
-    canvas.setDimensions({ width: docW, height: docH });
-    canvas.setDimensions({ width: Math.round(docW * finalScale), height: Math.round(docH * finalScale) }, { cssOnly: true });
+    const rect = stageWrap.getBoundingClientRect();
+    if (rect.width < 20 || rect.height < 20) return;
+    const pad = window.innerWidth <= 380 ? 12 : (window.innerWidth <= 767 ? 20 : 32);
+    const availW = Math.max(120, rect.width - pad);
+    const availH = Math.max(120, rect.height - pad);
+
+    const baseScale = Math.min(availW / docW, availH / docH);
+    currentScale = Math.max(0.08, baseScale * zoomFactor);
+
+    const dispW = Math.round(docW * currentScale);
+    const dispH = Math.round(docH * currentScale);
+
+    canvas.setDimensions({ width: dispW, height: dispH });
+    canvas.setZoom(currentScale);
+    canvas.calcOffset();
+    canvas.renderAll();
+
     document.getElementById('zoomTxt').textContent = Math.round(zoomFactor * 100) + '%';
   }
-  window.addEventListener('resize', fitCanvas);
+
+  // 폴드 접힘/펼침, 화면 회전, 창 크기 조절 즉시 감지
+  const ro = new ResizeObserver(() => requestAnimationFrame(fitCanvas));
+  ro.observe(stageWrap);
+  window.addEventListener('orientationchange', () => setTimeout(fitCanvas, 150));
 
   function setDocSize(w, h) {
     docW = w; docH = h; zoomFactor = 1;
     fitCanvas(); saveHistory(); renderPageBar();
+    closeOverlayDrawer();
     showToast(`규격 변경: ${w} × ${h}px`);
   }
   window.__setDocSize = setDocSize;
+  window.__openCustomSize = () => {
+    document.getElementById('customW').value = docW;
+    document.getElementById('customH').value = docH;
+    document.getElementById('sizeModal').classList.add('show');
+  };
 
   // ===== Undo / Redo =====
   function saveHistory() {
@@ -715,7 +790,8 @@
   function loadStateJson(json) {
     isRestoring = true;
     canvas.loadFromJSON(json, () => {
-      canvas.renderAll(); isRestoring = false;
+      fitCanvas();
+      isRestoring = false;
       updateUndoBtns(); renderLayerList(); updatePropBar();
     });
   }
@@ -742,7 +818,7 @@
     pages.forEach((_, i) => {
       const b = document.createElement('button');
       b.className = 'page-pill' + (i === curPage ? ' active' : '');
-      b.textContent = `페이지 ${i + 1}`;
+      b.textContent = `P${i + 1}`;
       b.onclick = () => switchPage(i);
       list.appendChild(b);
     });
@@ -758,43 +834,34 @@
   document.getElementById('btnAddPage').onclick = () => {
     pages[curPage] = JSON.stringify(canvas.toJSON(CUSTOM_PROPS));
     const blank = JSON.stringify({ version: '5.3.1', objects: [], background: '#ffffff' });
-    pages.push(blank);
-    curPage = pages.length - 1;
+    pages.push(blank); curPage = pages.length - 1;
     undoStack = [blank]; redoStack = [];
-    loadStateJson(blank);
-    renderPageBar(); showToast(`페이지 ${pages.length} 추가됨`);
+    loadStateJson(blank); renderPageBar(); showToast(`페이지 ${pages.length} 추가됨`);
   };
   document.getElementById('btnDupPage').onclick = () => {
     const curJson = JSON.stringify(canvas.toJSON(CUSTOM_PROPS));
     pages[curPage] = curJson;
-    pages.splice(curPage + 1, 0, curJson);
-    curPage++;
+    pages.splice(curPage + 1, 0, curJson); curPage++;
     undoStack = [curJson]; redoStack = [];
     loadStateJson(curJson); renderPageBar(); showToast('페이지 복제됨');
   };
   document.getElementById('btnDelPage').onclick = () => {
     if (pages.length <= 1) { showToast('최소 1페이지가 필요합니다'); return; }
-    pages.splice(curPage, 1);
-    curPage = Math.max(0, curPage - 1);
+    pages.splice(curPage, 1); curPage = Math.max(0, curPage - 1);
     undoStack = [pages[curPage]]; redoStack = [];
     loadStateJson(pages[curPage]); renderPageBar();
   };
 
   // ===== 줌 & 규격 & 테마 =====
-  document.getElementById('btnZoomIn').onclick = () => { zoomFactor = Math.min(2.5, zoomFactor + 0.15); fitCanvas(); };
-  document.getElementById('btnZoomOut').onclick = () => { zoomFactor = Math.max(0.4, zoomFactor - 0.15); fitCanvas(); };
+  document.getElementById('btnZoomIn').onclick = () => { zoomFactor = Math.min(2.2, zoomFactor + 0.15); fitCanvas(); };
+  document.getElementById('btnZoomOut').onclick = () => { zoomFactor = Math.max(0.5, zoomFactor - 0.15); fitCanvas(); };
+  document.getElementById('zoomTxt').onclick = () => { zoomFactor = 1; fitCanvas(); };
   document.getElementById('btnTheme').onclick = () => document.body.classList.toggle('light');
 
   const sizeSelect = document.getElementById('sizeSelect');
   sizeSelect.addEventListener('change', () => {
-    if (sizeSelect.value === 'custom') {
-      document.getElementById('customW').value = docW;
-      document.getElementById('customH').value = docH;
-      document.getElementById('sizeModal').classList.add('show');
-    } else {
-      const [w, h] = sizeSelect.value.split('x').map(Number);
-      setDocSize(w, h);
-    }
+    if (sizeSelect.value === 'custom') window.__openCustomSize();
+    else { const [w, h] = sizeSelect.value.split('x').map(Number); setDocSize(w, h); }
   });
   document.getElementById('btnApplyCustomSize').onclick = () => {
     const w = Math.max(200, Math.min(4000, Number(document.getElementById('customW').value) || 1080));
@@ -803,26 +870,52 @@
     setDocSize(w, h);
   };
 
-  // ===== 좌측 레일 / 모바일 드로어 =====
+  // ===== 레일 & 반응형 드로어 제어 (PC/폴드/모바일) =====
   const drawer = document.getElementById('drawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const isOverlayMode = () => window.innerWidth <= 1100;
+
+  function openOverlayDrawer() {
+    drawer.classList.add('open');
+    if (isOverlayMode()) backdrop.classList.add('show');
+  }
+  function closeOverlayDrawer() {
+    drawer.classList.remove('open');
+    backdrop.classList.remove('show');
+  }
+
   const panelTitles = {
     templates: '오리지널 템플릿', elements: '도형 & 마케팅 요소', text: '텍스트 추가',
     upload: '사진 업로드', bg: '캔버스 배경', brand: '내 브랜드 키트',
     layers: '레이어 관리', designs: '내 디자인 저장소'
   };
+
   document.querySelectorAll('.rail-btn').forEach(btn => {
     btn.onclick = () => {
       const p = btn.dataset.panel;
-      const wasActive = btn.classList.contains('active') && drawer.classList.contains('open');
+      const isSame = btn.classList.contains('active');
       document.querySelectorAll('.rail-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.panel-sec').forEach(s => s.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('panel-' + p).classList.add('active');
       document.getElementById('drawerTitle').textContent = panelTitles[p] || '';
-      if (window.innerWidth <= 820) drawer.classList.toggle('open', !wasActive);
+
+      if (isOverlayMode()) {
+        if (isSame && drawer.classList.contains('open')) closeOverlayDrawer();
+        else openOverlayDrawer();
+      } else {
+        if (isSame) drawer.classList.toggle('collapsed');
+        else drawer.classList.remove('collapsed');
+        setTimeout(fitCanvas, 220);
+      }
     };
   });
-  document.getElementById('btnCloseDrawer').onclick = () => drawer.classList.remove('open');
+
+  document.getElementById('btnCloseDrawer').onclick = () => {
+    if (isOverlayMode()) closeOverlayDrawer();
+    else { drawer.classList.add('collapsed'); setTimeout(fitCanvas, 220); }
+  };
+  backdrop.onclick = closeOverlayDrawer;
 
   // ===== 내 브랜드 (My Brand) =====
   const BRAND_KEY = 'sinjocanvas_brand_v1';
@@ -860,20 +953,17 @@
     };
     rd.readAsDataURL(f); e.target.value = '';
   });
-  document.getElementById('btnInsertLogo').onclick = () => {
-    if (!brand.logo) return;
-    addImageToCanvas(brand.logo, '브랜드 로고', 0.25);
-  };
+  document.getElementById('btnInsertLogo').onclick = () => { if (brand.logo) { addImageToCanvas(brand.logo, '브랜드 로고', 0.25); closeOverlayDrawer(); } };
   document.getElementById('btnApplyBrandAll').onclick = () => {
     const t = new fabric.IText(`${brand.name}  |  ${brand.insta}\n${brand.phone}`, {
       left: docW / 2, top: docH - 95, originX: 'center', originY: 'center',
       fontFamily: 'Noto Sans KR', fontSize: 28, fontWeight: '700',
       fill: '#1e293b', textAlign: 'center', name: '브랜드 푸터'
     });
-    canvas.add(t).setActiveObject(t); canvas.renderAll();
+    canvas.add(t).setActiveObject(t); canvas.renderAll(); closeOverlayDrawer();
   };
 
-  // ===== 오리지널 템플릿 8종 (100% 자체 설계) =====
+  // ===== 오리지널 템플릿 8종 =====
   const templates = [
     {
       name: '할인 이벤트', w: 1080, h: 1080, bg: 'linear-gradient(135deg,#1e3a8a,#3b82f6)', color: '#fff', preview: 'MEGA SALE\n50% OFF',
@@ -897,7 +987,7 @@
       build: () => {
         canvas.setBackgroundColor('#fdf6ec', canvas.renderAll.bind(canvas));
         canvas.add(
-          new fabric.Rect({ left: 80, top: 80, width: 920, height: 540, fill: '#ead9c3', rx: 24, ry: 24, name: '사진 자리(위에 사진 올리기)' }),
+          new fabric.Rect({ left: 80, top: 80, width: 920, height: 540, fill: '#ead9c3', rx: 24, ry: 24, name: '사진 자리' }),
           new fabric.IText('여기에 제품 사진을 올려주세요', { left: 540, top: 350, originX: 'center', originY: 'center', fontFamily: 'Noto Sans KR', fontSize: 30, fill: '#8a725a', name: '안내 문구' }),
           new fabric.IText('NEW ARRIVAL', { left: 90, top: 660, fontFamily: 'Gowun Batang', fontWeight: '700', fontSize: 32, fill: brand.color1, name: '영문 라벨' }),
           new fabric.IText('이번 시즌 시그니처 신메뉴', { left: 90, top: 715, fontFamily: 'Noto Sans KR', fontWeight: '900', fontSize: 58, fill: '#231812', name: '상품명' }),
@@ -1013,9 +1103,8 @@
       tpl.build();
       isRestoring = false;
       fitCanvas();
-      canvas.renderAll();
       saveHistory();
-      if (window.innerWidth <= 820) drawer.classList.remove('open');
+      closeOverlayDrawer();
       showToast(`"${tpl.name}" 템플릿 적용됨`);
     };
     tplGrid.appendChild(card);
@@ -1061,7 +1150,7 @@
           left: cx - 120, top: cy - 70, fill: brand.color1, name: '화살표'
         });
       }
-      if (obj) { canvas.add(obj).setActiveObject(obj); canvas.renderAll(); }
+      if (obj) { canvas.add(obj).setActiveObject(obj); canvas.renderAll(); closeOverlayDrawer(); }
     };
   });
 
@@ -1072,7 +1161,7 @@
       fontFamily: 'Noto Sans KR', fontSize: 64, fontWeight: '700', fill: '#111827',
       textAlign: 'center', name: txt.slice(0, 10)
     }, opts));
-    canvas.add(obj).setActiveObject(obj); canvas.renderAll();
+    canvas.add(obj).setActiveObject(obj); canvas.renderAll(); closeOverlayDrawer();
   }
   document.getElementById('btnAddH1').onclick = () => addText('큰 제목 입력', { fontSize: 92, fontWeight: '900' });
   document.getElementById('btnAddH2').onclick = () => addText('부제목 입력', { fontSize: 56, fontWeight: '700' });
@@ -1087,7 +1176,7 @@
     fabric.Image.fromURL(dataUrl, img => {
       const s = Math.min((docW * scaleRatio) / img.width, (docH * scaleRatio) / img.height, 1.5);
       img.set({ left: docW / 2, top: docH / 2, originX: 'center', originY: 'center', scaleX: s, scaleY: s, name: label });
-      canvas.add(img).setActiveObject(img); canvas.renderAll();
+      canvas.add(img).setActiveObject(img); canvas.renderAll(); closeOverlayDrawer();
     });
   }
   document.getElementById('btnUploadImg').onclick = () => document.getElementById('fileUploadImg').click();
@@ -1099,7 +1188,7 @@
       addImageToCanvas(url, f.name.slice(0, 12));
       const thumb = document.createElement('div');
       thumb.className = 'tpl-card'; thumb.style.padding = '4px';
-      thumb.innerHTML = `<img src="${url}" style="width:100%;height:74px;object-fit:cover;border-radius:6px;" />`;
+      thumb.innerHTML = `<img src="${url}" style="width:100%;height:70px;object-fit:cover;border-radius:6px;" />`;
       thumb.onclick = () => addImageToCanvas(url, f.name.slice(0, 12));
       document.getElementById('uploadGallery').prepend(thumb);
     };
@@ -1192,21 +1281,16 @@
     o.clone(cl => { cl.set({ left: o.left + 30, top: o.top + 30 }); canvas.add(cl).setActiveObject(cl); canvas.renderAll(); }, CUSTOM_PROPS);
   };
   document.getElementById('propDel').onclick = () => {
-    const objs = canvas.getActiveObjects();
-    if (!objs.length) return;
-    objs.forEach(o => canvas.remove(o));
-    canvas.discardActiveObject().renderAll();
+    const objs = canvas.getActiveObjects(); if (!objs.length) return;
+    objs.forEach(o => canvas.remove(o)); canvas.discardActiveObject().renderAll();
   };
 
-  // 키보드 Delete / Backspace 지원
   window.addEventListener('keydown', e => {
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     const o = canvas.getActiveObject();
     if (o && o.isEditing) return;
-    if (e.key === 'Delete' || e.key === 'Backspace') {
-      if (o) { e.preventDefault(); document.getElementById('propDel').click(); }
-    }
+    if ((e.key === 'Delete' || e.key === 'Backspace') && o) { e.preventDefault(); document.getElementById('propDel').click(); }
   });
 
   // ===== 레이어 관리 =====
@@ -1246,15 +1330,14 @@
     canvas.clear(); canvas.setBackgroundColor('#ffffff', () => { canvas.renderAll(); saveHistory(); });
   };
 
-  // ===== 내 디자인 저장소 & JSON 백업 =====
+  // ===== 내 디자인 저장소 & JSON =====
   const DESIGNS_KEY = 'sinjocanvas_designs_v1';
   let savedDesigns = JSON.parse(localStorage.getItem(DESIGNS_KEY) || '[]');
   function renderSavedDesigns() {
     const el = document.getElementById('savedDesignList');
     el.innerHTML = savedDesigns.length ? '' : '<div style="font-size:11px;color:var(--sub);">저장된 디자인이 없습니다.</div>';
     savedDesigns.forEach((d, idx) => {
-      const row = document.createElement('div');
-      row.className = 'layer-item';
+      const row = document.createElement('div'); row.className = 'layer-item';
       row.innerHTML = `
         <span class="layer-name">${d.title} <small style="color:var(--sub);">(${d.docW}×${d.docH})</small></span>
         <div class="layer-acts">
@@ -1266,9 +1349,9 @@
         if (e.target.dataset.act === 'del') {
           savedDesigns.splice(idx, 1); localStorage.setItem(DESIGNS_KEY, JSON.stringify(savedDesigns)); renderSavedDesigns(); return;
         }
-        docW = d.docW; docH = d.docH; pages = d.pages.slice(); curPage = 0;
+        docW = d.docW; docH = d.docH; pages = d.pages.slice(); curPage = 0; zoomFactor = 1;
         undoStack = [pages[0]]; redoStack = [];
-        fitCanvas(); loadStateJson(pages[0]); renderPageBar(); showToast(`"${d.title}" 불러옴`);
+        loadStateJson(pages[0]); renderPageBar(); closeOverlayDrawer(); showToast(`"${d.title}" 불러옴`);
       };
       el.appendChild(row);
     });
@@ -1288,7 +1371,7 @@
     if (!confirm('새 빈 캔버스로 시작할까요?')) return;
     const blank = JSON.stringify({ version: '5.3.1', objects: [], background: '#ffffff' });
     pages = [blank]; curPage = 0; undoStack = [blank]; redoStack = [];
-    loadStateJson(blank); renderPageBar();
+    loadStateJson(blank); renderPageBar(); closeOverlayDrawer();
   };
   document.getElementById('btnExportJson').onclick = () => {
     pages[curPage] = JSON.stringify(canvas.toJSON(CUSTOM_PROPS));
@@ -1302,24 +1385,34 @@
     const f = e.target.files[0]; if (!f) return;
     try {
       const d = JSON.parse(await f.text());
-      docW = d.docW || 1080; docH = d.docH || 1080; pages = d.pages || []; curPage = 0;
+      docW = d.docW || 1080; docH = d.docH || 1080; pages = d.pages || []; curPage = 0; zoomFactor = 1;
       undoStack = [pages[0]]; redoStack = [];
-      fitCanvas(); loadStateJson(pages[0]); renderPageBar(); showToast('프로젝트 불러오기 완료');
+      loadStateJson(pages[0]); renderPageBar(); closeOverlayDrawer(); showToast('프로젝트 불러오기 완료');
     } catch { alert('올바른 프로젝트 파일이 아닙니다.'); }
     e.target.value = '';
   });
 
-  // ===== 고해상도 PNG / JPG / 다중 PDF 내보내기 =====
+  // ===== 고해상도 PNG / JPG / 다중 PDF 내보내기 (원본 해상도 100% 보장) =====
   document.getElementById('btnExportOpen').onclick = () => {
     document.getElementById('expDimTxt').textContent = `${docW} × ${docH}px`;
     document.getElementById('expPageTxt').textContent = pages.length;
     document.getElementById('exportModal').classList.add('show');
   };
+
+  function captureAtFullRes(fmt, mult) {
+    canvas.discardActiveObject();
+    canvas.setDimensions({ width: docW, height: docH });
+    canvas.setZoom(1);
+    canvas.renderAll();
+    const url = canvas.toDataURL({ format: fmt, quality: 0.95, multiplier: mult });
+    fitCanvas();
+    return url;
+  }
+
   document.getElementById('btnDoExport').onclick = async () => {
     const fmt = document.getElementById('expFormat').value;
     const mult = Number(document.getElementById('expScale').value);
     document.getElementById('exportModal').classList.remove('show');
-    canvas.discardActiveObject().renderAll();
     const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
 
     if (fmt === 'pdf') {
@@ -1332,8 +1425,8 @@
         await new Promise(res => {
           isRestoring = true;
           canvas.loadFromJSON(pages[i], () => {
-            canvas.renderAll(); isRestoring = false;
-            const imgData = canvas.toDataURL({ format: 'jpeg', quality: 0.94, multiplier: mult });
+            isRestoring = false;
+            const imgData = captureAtFullRes('jpeg', mult);
             if (i > 0) pdf.addPage([docW, docH], ori);
             pdf.addImage(imgData, 'JPEG', 0, 0, docW, docH);
             res();
@@ -1344,7 +1437,7 @@
       pdf.save(`SinjoCanvas_${stamp}.pdf`);
       showToast('PDF 저장 완료!');
     } else {
-      const dataUrl = canvas.toDataURL({ format: fmt, quality: 0.95, multiplier: mult });
+      const dataUrl = captureAtFullRes(fmt, mult);
       const a = document.createElement('a');
       a.download = `SinjoCanvas_${stamp}.${fmt === 'jpeg' ? 'jpg' : 'png'}`;
       a.href = dataUrl; a.click();
@@ -1366,52 +1459,44 @@
     };
   });
 
-  // 1. QR코드 생성기
   function genQR() {
-    const box = document.getElementById('qrPreview');
-    box.innerHTML = '';
+    const box = document.getElementById('qrPreview'); box.innerHTML = '';
     const txt = document.getElementById('qrText').value.trim() || 'https://sinjosns.com';
     new QRCode(box, { text: txt, width: 200, height: 200, colorDark: '#000000', colorLight: '#ffffff' });
   }
   function getQrDataUrl() {
     const box = document.getElementById('qrPreview');
-    const c = box.querySelector('canvas');
-    if (c) return c.toDataURL('image/png');
-    const img = box.querySelector('img');
-    return img ? img.src : '';
+    const c = box.querySelector('canvas'); if (c) return c.toDataURL('image/png');
+    const img = box.querySelector('img'); return img ? img.src : '';
   }
   document.getElementById('btnGenQr').onclick = genQR;
   document.getElementById('btnQrToCanvas').onclick = () => {
     const u = getQrDataUrl(); if (!u) return;
     addImageToCanvas(u, 'QR코드', 0.28);
     document.getElementById('toolsModal').classList.remove('show');
-    showToast('QR코드가 캔버스에 삽입되었습니다');
+    showToast('QR코드 삽입됨');
   };
   document.getElementById('btnQrDownload').onclick = () => {
     const u = getQrDataUrl(); if (!u) return;
     const a = document.createElement('a'); a.download = `SinjoQR_${Date.now()}.png`; a.href = u; a.click();
   };
 
-  // 2. 인스타 피드 분할
   let splitImgObj = null;
   document.getElementById('btnSplitPick').onclick = () => document.getElementById('fileSplitImg').click();
   function drawSplitPreview() {
-    const pc = document.getElementById('splitPreviewCanvas');
-    const ctx = pc.getContext('2d');
+    const pc = document.getElementById('splitPreviewCanvas'), ctx = pc.getContext('2d');
     if (!splitImgObj) return;
     const [cols, rows] = document.getElementById('splitGridType').value.split('x').map(Number);
-    pc.width = 300; pc.height = Math.round(300 * (rows / cols));
-    const scale = Math.max(pc.width / splitImgObj.width, pc.height / splitImgObj.height);
-    const sw = splitImgObj.width * scale, sh = splitImgObj.height * scale;
-    ctx.drawImage(splitImgObj, (pc.width - sw) / 2, (pc.height - sh) / 2, sw, sh);
+    pc.width = 280; pc.height = Math.round(280 * (rows / cols));
+    const s = Math.max(pc.width / splitImgObj.width, pc.height / splitImgObj.height);
+    ctx.drawImage(splitImgObj, (pc.width - splitImgObj.width*s)/2, (pc.height - splitImgObj.height*s)/2, splitImgObj.width*s, splitImgObj.height*s);
     ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2;
     for (let i = 1; i < cols; i++) { ctx.beginPath(); ctx.moveTo(pc.width*i/cols, 0); ctx.lineTo(pc.width*i/cols, pc.height); ctx.stroke(); }
     for (let j = 1; j < rows; j++) { ctx.beginPath(); ctx.moveTo(0, pc.height*j/rows); ctx.lineTo(pc.width, pc.height*j/rows); ctx.stroke(); }
   }
   document.getElementById('fileSplitImg').addEventListener('change', e => {
     const f = e.target.files[0]; if (!f) return;
-    const img = new Image();
-    img.onload = () => { splitImgObj = img; document.getElementById('btnSplitDownload').disabled = false; drawSplitPreview(); };
+    const img = new Image(); img.onload = () => { splitImgObj = img; document.getElementById('btnSplitDownload').disabled = false; drawSplitPreview(); };
     img.src = URL.createObjectURL(f); e.target.value = '';
   });
   document.getElementById('splitGridType').addEventListener('change', drawSplitPreview);
@@ -1422,36 +1507,28 @@
     const full = document.createElement('canvas'); full.width = fullW; full.height = fullH;
     const fctx = full.getContext('2d');
     const s = Math.max(fullW / splitImgObj.width, fullH / splitImgObj.height);
-    const sw = splitImgObj.width * s, sh = splitImgObj.height * s;
-    fctx.drawImage(splitImgObj, (fullW - sw) / 2, (fullH - sh) / 2, sw, sh);
+    fctx.drawImage(splitImgObj, (fullW - splitImgObj.width*s)/2, (fullH - splitImgObj.height*s)/2, splitImgObj.width*s, splitImgObj.height*s);
     let idx = 1;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const tc = document.createElement('canvas'); tc.width = tile; tc.height = tile;
-        tc.getContext('2d').drawImage(full, c * tile, r * tile, tile, tile, 0, 0, tile, tile);
-        await new Promise(res => {
-          tc.toBlob(blob => {
-            const a = document.createElement('a'); a.download = `SinjoFeed_${idx++}.jpg`;
-            a.href = URL.createObjectURL(blob); a.click();
-            setTimeout(res, 260);
-          }, 'image/jpeg', 0.94);
-        });
-      }
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const tc = document.createElement('canvas'); tc.width = tile; tc.height = tile;
+      tc.getContext('2d').drawImage(full, c*tile, r*tile, tile, tile, 0, 0, tile, tile);
+      await new Promise(res => {
+        tc.toBlob(blob => {
+          const a = document.createElement('a'); a.download = `SinjoFeed_${idx++}.jpg`;
+          a.href = URL.createObjectURL(blob); a.click(); setTimeout(res, 260);
+        }, 'image/jpeg', 0.94);
+      });
     }
-    showToast(`${cols * rows}장 분할 다운로드 완료!`);
+    showToast(`${cols * rows}장 분할 완료!`);
   };
 
-  // 3. 이벤트 추첨 룰렛
   let wheelAngle = 0, spinning = false;
   const wheelColors = ['#3b82f6','#ec4899','#10b981','#f59e0b','#8b5cf6','#ef4444','#06b6d4','#84cc16'];
-  function getWheelItems() {
-    return document.getElementById('rouletteItems').value.split('\n').map(s => s.trim()).filter(Boolean);
-  }
+  const getWheelItems = () => document.getElementById('rouletteItems').value.split('\n').map(s => s.trim()).filter(Boolean);
   function drawRoulette() {
     const c = document.getElementById('rouletteCanvas'), ctx = c.getContext('2d');
-    const items = getWheelItems(), cx = 115, cy = 115, r = 108;
-    ctx.clearRect(0, 0, 230, 230);
-    if (!items.length) return;
+    const items = getWheelItems(), cx = 110, cy = 110, r = 104;
+    ctx.clearRect(0, 0, 220, 220); if (!items.length) return;
     const arc = (Math.PI * 2) / items.length;
     items.forEach((txt, i) => {
       const a0 = wheelAngle + i * arc, a1 = a0 + arc;
@@ -1469,8 +1546,7 @@
     const startAngle = wheelAngle, spinAmt = Math.PI * (8 + Math.random() * 6), dur = 3200, t0 = performance.now();
     const tick = now => {
       const t = Math.min(1, (now - t0) / dur);
-      const ease = 1 - Math.pow(1 - t, 3);
-      wheelAngle = startAngle + spinAmt * ease;
+      wheelAngle = startAngle + spinAmt * (1 - Math.pow(1 - t, 3));
       drawRoulette();
       if (t < 1) requestAnimationFrame(tick);
       else {
@@ -1483,7 +1559,6 @@
     requestAnimationFrame(tick);
   };
 
-  // 4. 밈/짤 생성기
   let memeImg = null;
   document.getElementById('btnMemePick').onclick = () => document.getElementById('fileMemeImg').click();
   document.getElementById('fileMemeImg').addEventListener('change', e => {
@@ -1513,14 +1588,14 @@
   document.getElementById('btnMemeToCanvas').onclick = () => {
     addImageToCanvas(document.getElementById('memeCanvas').toDataURL('image/png'), '밈 이미지', 0.8);
     document.getElementById('toolsModal').classList.remove('show');
-    showToast('밈 이미지가 캔버스에 삽입되었습니다');
+    showToast('밈 이미지 삽입됨');
   };
   document.getElementById('btnMemeDownload').onclick = () => {
     const a = document.createElement('a'); a.download = `SinjoMeme_${Date.now()}.png`;
     a.href = document.getElementById('memeCanvas').toDataURL('image/png'); a.click();
   };
 
-  // ===== 초기화 (자동저장 복구 또는 기본 템플릿 로드) =====
+  // ===== 초기화 =====
   const auto = localStorage.getItem('sinjocanvas_autosave');
   if (auto) {
     try {
@@ -1529,7 +1604,7 @@
       pages = parsed.pages?.length ? parsed.pages : [JSON.stringify({ version: '5.3.1', objects: [], background: '#ffffff' })];
       curPage = Math.min(parsed.curPage || 0, pages.length - 1);
       undoStack = [pages[curPage]];
-      fitCanvas(); loadStateJson(pages[curPage]); renderPageBar();
+      loadStateJson(pages[curPage]); renderPageBar();
     } catch {
       pages = [JSON.stringify({ version: '5.3.1', objects: [], background: '#ffffff' })];
       fitCanvas(); renderPageBar();
@@ -1538,10 +1613,9 @@
     isRestoring = true;
     templates[0].build();
     isRestoring = false;
-    fitCanvas(); canvas.renderAll();
     const initJson = JSON.stringify(canvas.toJSON(CUSTOM_PROPS));
     pages = [initJson]; undoStack = [initJson];
-    renderPageBar(); renderLayerList();
+    fitCanvas(); renderPageBar(); renderLayerList();
   }
 })();
 </script>
